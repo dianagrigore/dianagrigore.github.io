@@ -111,7 +111,6 @@ presentation: Oral presentation
     <div><h3>Directions carry the alignment</h3><p>Our hypothesis is that slot directions encode semantic similarity and relational structure, while magnitudes may retain teacher-specific scale artifacts. Cosine KD preserves freedom in the student's slot norms.</p></div>
     <div><h3>More imitation is not always better</h3><p>On DAVIS, adding norm KD reduces video mBO from 31.6 to 17.9. The analysis separates angular mismatch from magnitude mismatch, helping explain why additional constraints may conflict with selective transfer.</p></div>
   </div>
-  <p class="result-note study-scope">Scope: these findings concern the evaluated slot-based models and segmentation benchmarks. They do not establish that ignoring slot magnitudes is always beneficial; the effect of extra distillation constraints can depend on the architecture and loss weighting.</p>
 </section>
 
 <section class="paper-section" aria-labelledby="method">
