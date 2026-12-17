@@ -83,25 +83,30 @@ presentation: Oral presentation
   <p class="eyebrow">01 / Comparative study</p>
   <h2 id="study">A study of object-centric distillation</h2>
   <p>We compare distillation targets and objectives on MOVi-E, YTVIS-2021, and DAVIS 2017. Cosine slot distillation leads the evaluated alternatives on all six video-level metrics. Additional reconstruction distillation or explicit norm matching can hurt segmentation quality.</p>
-  <div class="table-toolbar" hidden data-dataset-control><span>Distillation strategies</span><label class="dataset-picker" for="dataset-view">Dataset<select id="dataset-view"><option value="all">All datasets</option><option value="movi">MOVi-E</option><option value="ytvis">YTVIS-2021</option><option value="davis">DAVIS 2017</option></select></label></div>
   <div class="table-scroll" role="region" aria-label="Distillation strategy comparison" tabindex="0">
     <table class="strategy-table">
-      <caption>Video mBO (&uarr;). Selected comparisons from the paper and supplementary analysis.</caption>
-      <thead><tr><th scope="col">Distillation strategy</th><th scope="col" data-dataset="movi">MOVi-E</th><th scope="col" data-dataset="ytvis">YTVIS-2021</th><th scope="col" data-dataset="davis">DAVIS 2017</th></tr></thead>
+      <caption>Video-level FG-ARI and mBO (&uarr;). Comparisons from the paper and supplementary analysis.</caption>
+      <colgroup><col class="method-column"></colgroup>
+      <colgroup span="2"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+      <thead>
+        <tr><th scope="col" rowspan="2">Distillation strategy</th><th scope="colgroup" colspan="2">MOVi-E</th><th scope="colgroup" colspan="2">YTVIS-2021</th><th scope="colgroup" colspan="2">DAVIS 2017</th></tr>
+        <tr><th scope="col">FG-ARI &uarr;</th><th scope="col">mBO &uarr;</th><th scope="col">FG-ARI &uarr;</th><th scope="col">mBO &uarr;</th><th scope="col">FG-ARI &uarr;</th><th scope="col">mBO &uarr;</th></tr>
+      </thead>
       <tbody>
-        <tr><th scope="row">Student (no KD)</th><td data-dataset="movi">30.1</td><td data-dataset="ytvis">32.1</td><td data-dataset="davis">11.6</td></tr>
-        <tr><th scope="row">Feature KD</th><td data-dataset="movi">28.1</td><td data-dataset="ytvis">31.4</td><td data-dataset="davis">12.7</td></tr>
-        <tr><th scope="row">Reconstruction KD</th><td data-dataset="movi">29.1</td><td data-dataset="ytvis">31.8</td><td data-dataset="davis">20.3</td></tr>
-        <tr><th scope="row">Contrastive KD</th><td data-dataset="movi">25.6</td><td data-dataset="ytvis">31.2</td><td data-dataset="davis">13.2</td></tr>
-        <tr><th scope="row">Adversarial KD</th><td data-dataset="movi">14.9</td><td data-dataset="ytvis">15.4</td><td data-dataset="davis">11.1</td></tr>
-        <tr><th scope="row">Slot KD (L2)</th><td data-dataset="movi">26.4</td><td data-dataset="ytvis">32.6</td><td data-dataset="davis">20.0</td></tr>
-        <tr class="ours"><th scope="row">SlotMatch (cosine slot KD)</th><td data-dataset="movi">30.5</td><td data-dataset="ytvis">32.8</td><td data-dataset="davis">31.6</td></tr>
-        <tr class="group-start"><th scope="row">SlotMatch + reconstruction KD</th><td data-dataset="movi">24.1</td><td data-dataset="ytvis">31.1</td><td data-dataset="davis">12.4</td></tr>
-        <tr><th scope="row">SlotMatch + norm KD</th><td data-dataset="movi">&mdash;</td><td data-dataset="ytvis">&mdash;</td><td data-dataset="davis">17.9</td></tr>
+        <tr><th scope="row">SlotContrast (teacher)</th><td>81.7</td><td>28.6</td><td>36.8</td><td>32.4</td><td>73.3</td><td>11.8</td></tr>
+        <tr class="group-start"><th scope="row">Student (no KD)</th><td>76.6</td><td>30.1</td><td>37.2</td><td>32.1</td><td>76.6</td><td>11.6</td></tr>
+        <tr><th scope="row">Feature KD</th><td>80.1</td><td>28.1</td><td>35.9</td><td>31.4</td><td>91.6</td><td>12.7</td></tr>
+        <tr><th scope="row">Reconstruction KD</th><td>81.1</td><td>29.1</td><td>35.6</td><td>31.8</td><td>88.4</td><td>20.3</td></tr>
+        <tr><th scope="row">Contrastive KD</th><td>20.3</td><td>25.6</td><td>35.5</td><td>31.2</td><td>88.4</td><td>13.2</td></tr>
+        <tr><th scope="row">Adversarial KD</th><td>20.4</td><td>14.9</td><td>15.0</td><td>15.4</td><td>88.0</td><td>11.1</td></tr>
+        <tr><th scope="row">Slot KD (L2)</th><td>78.6</td><td>26.4</td><td>36.9</td><td>32.6</td><td>89.6</td><td>20.0</td></tr>
+        <tr class="ours"><th scope="row">SlotMatch (cosine slot KD)</th><td>81.8</td><td>30.5</td><td>37.3</td><td>32.8</td><td>92.8</td><td>31.6</td></tr>
+        <tr class="group-start"><th scope="row">SlotMatch + reconstruction KD</th><td>66.2</td><td>24.1</td><td>36.1</td><td>31.1</td><td>91.2</td><td>12.4</td></tr>
+        <tr><th scope="row">SlotMatch + norm KD</th><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>88.0</td><td>17.9</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="result-note">mBO measures mask overlap. SlotMatch results are averaged over three runs; &mdash; indicates an unreported setting. The full paper reports FG-ARI, image-level metrics, and variability.</p>
+  <p class="result-note">FG-ARI measures object grouping; mBO measures mask overlap. Higher is better for both. SlotMatch results are averaged over three runs; &mdash; indicates an unreported setting. The full paper reports image-level metrics and variability.</p>
   <div class="findings">
     <div><h3>Directions carry the alignment</h3><p>Our hypothesis is that slot directions encode semantic similarity and relational structure, while magnitudes may retain teacher-specific scale artifacts. Cosine KD preserves freedom in the student's slot norms.</p></div>
     <div><h3>More imitation is not always better</h3><p>On DAVIS, adding norm KD reduces video mBO from 31.6 to 17.9. The analysis separates angular mismatch from magnitude mismatch, helping explain why additional constraints may conflict with selective transfer.</p></div>

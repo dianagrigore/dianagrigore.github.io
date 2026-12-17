@@ -51,30 +51,6 @@
     tablist.hidden = false;
   });
 
-  const datasetControl = document.querySelector('[data-dataset-control]');
-  if (datasetControl) {
-    const picker = datasetControl.querySelector('select');
-    const table = document.querySelector('.strategy-table');
-    const narrow = window.matchMedia('(max-width: 760px)');
-    let chosen = false;
-    function showDataset(value) {
-      picker.value = value;
-      table.dataset.view = value;
-      table.querySelectorAll('[data-dataset]').forEach(cell => {
-        cell.hidden = value !== 'all' && cell.dataset.dataset !== value;
-      });
-    }
-    picker.addEventListener('change', () => {
-      chosen = true;
-      showDataset(picker.value);
-    });
-    narrow.addEventListener('change', () => {
-      if (!chosen) showDataset(narrow.matches ? 'movi' : 'all');
-    });
-    showDataset(narrow.matches ? 'movi' : 'all');
-    datasetControl.hidden = false;
-  }
-
   const copyButton = document.querySelector('[data-copy-citation]');
   if (copyButton && navigator.clipboard?.writeText) {
     const label = copyButton.querySelector('[data-copy-label]');
