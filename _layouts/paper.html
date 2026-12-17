@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | escape }}: {{ page.description | escape }}</title>
+    <meta name="description" content="{{ page.title | append: ': ' | append: page.description | escape }}">
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/paper.css' | relative_url }}">
+  </head>
+  <body>
+    <main class="paper">
+      <header class="paper-header">
+        <p class="conference"><span>{{ page.conference }}</span><span>{{ page.presentation }}</span></p>
+        <h1>{{ page.title }}<span class="paper-subtitle">{{ page.description }}</span></h1>
+      </header>
+      {{ content }}
+    </main>
+    <script defer src="{{ '/assets/js/paper.js' | relative_url }}"></script>
+  </body>
+</html>

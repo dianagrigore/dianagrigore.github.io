@@ -192,6 +192,7 @@ kramdown:
 # Includes & excludes
 include: ['_pages']
 exclude:
+  - _bibliography/assets
   - bin
   - Gemfile
   - Gemfile.lock
